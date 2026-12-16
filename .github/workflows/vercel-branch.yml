@@ -1,0 +1,86 @@
+name: Rakit branch vercel-build
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "sim-aset-bmd-repo/repo/**"
+      - ".github/workflows/vercel-branch.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rakit-vercel-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Rakit proyek Laravel untuk Vercel
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Siapkan PHP dan Composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: ctype, curl, dom, fileinfo, filter, hash, mbstring, openssl, pdo, session, tokenizer, xml, zip
+          tools: composer:v2
+          coverage: none
+
+      - name: Validasi sumber aplikasi
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d "sim-aset-bmd-repo/repo/overlay"
+          test -d "sim-aset-bmd-repo/repo/vercel"
+          test -f "sim-aset-bmd-repo/repo/scripts/build-vercel-project.sh"
+
+      - name: Buat proyek Laravel lengkap
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE="$GITHUB_WORKSPACE/sim-aset-bmd-repo/repo"
+          BUILD="$RUNNER_TEMP/vercel-project"
+          composer create-project 'laravel/laravel:^12.0' "$BUILD" --prefer-dist --no-interaction
+          cp -R "$SOURCE/overlay/." "$BUILD/"
+          cp -R "$SOURCE/vercel/." "$BUILD/"
+          test -f "$BUILD/artisan"
+          test -f "$BUILD/composer.json"
+          test -f "$BUILD/vercel.json"
+          test -f "$BUILD/api/index.php"
+
+      - name: Terbitkan hasil ke branch vercel-build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUILD="$RUNNER_TEMP/vercel-project"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin vercel-build >/dev/null 2>&1; then
+            git fetch origin vercel-build
+            git checkout -B vercel-build origin/vercel-build
+          else
+            git checkout --orphan vercel-build
+          fi
+
+          git rm -rf . >/dev/null 2>&1 || true
+          rsync -a --delete --exclude='.git' "$BUILD/" "$GITHUB_WORKSPACE/"
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "Branch vercel-build sudah memuat hasil build terbaru."
+          else
+            git commit -m "Build proyek siap deploy ke Vercel"
+          fi
+
+          git push origin vercel-build
