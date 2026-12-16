@@ -1,0 +1,50 @@
+<?php
+
+/**
+ * Front controller Laravel untuk Vercel (runtime vercel-php).
+ * Filesystem Vercel hanya-baca kecuali /tmp, jadi semua yang ditulis Laravel
+ * (storage, cache view, cache paket) diarahkan ke /tmp.
+ */
+
+use Illuminate\Http\Request;
+
+// Nilai bawaan hanya dipakai bila belum diset di Environment Variables Vercel.
+$defaults = [
+    'APP_ENV'               => 'production',
+    'APP_DEBUG'             => 'false',
+    'LOG_CHANNEL'           => 'stderr',
+    'SESSION_DRIVER'        => 'cookie',
+    'SESSION_SECURE_COOKIE' => 'true',
+    'CACHE_STORE'           => 'array',
+    'QUEUE_CONNECTION'      => 'sync',
+    'DB_CONNECTION'         => 'mysql',
+    'VIEW_COMPILED_PATH'    => '/tmp/storage/framework/views',
+    'APP_CONFIG_CACHE'      => '/tmp/config.php',
+    'APP_ROUTES_CACHE'      => '/tmp/routes.php',
+    'APP_EVENTS_CACHE'      => '/tmp/events.php',
+    'APP_PACKAGES_CACHE'    => '/tmp/packages.php',
+    'APP_SERVICES_CACHE'    => '/tmp/services.php',
+];
+foreach ($defaults as $key => $value) {
+    if (getenv($key) === false) {
+        putenv("$key=$value");
+        $_ENV[$key] = $value;
+        $_SERVER[$key] = $value;
+    }
+}
+
+foreach (['app', 'framework/cache/data', 'framework/sessions', 'framework/views', 'logs'] as $dir) {
+    $path = '/tmp/storage/' . $dir;
+    if (!is_dir($path)) {
+        mkdir($path, 0755, true);
+    }
+}
+
+define('LARAVEL_START', microtime(true));
+
+require __DIR__ . '/../vendor/autoload.php';
+
+$app = require_once __DIR__ . '/../bootstrap/app.php';
+$app->useStoragePath('/tmp/storage');
+
+$app->handleRequest(Request::capture());

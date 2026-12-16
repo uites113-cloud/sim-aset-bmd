@@ -1,0 +1,46 @@
+kode_ruang,nama_ruang,bidang
+0,Pelayanan MPP Sukodono,Sekretariat
+01.01,R. Kaban,Sekretariat
+01.02,R. Sekretaris,Sekretariat
+01.03,R. Subbag UP-TU,Sekretariat
+01.04,R.Penyimpanan,Sekretariat
+01.05,R.Pelayanan BPPD,Sekretariat
+01.05.A,R.Pelayanan BPPD,Sekretariat
+01.05.B,R.Pelayanan BPPD (R.KONSULTASI),Sekretariat
+01.06,Resepsionis BPPD,Sekretariat
+01.07,R. Porforasi,Sekretariat
+01.08,Pos Penjagaan,Sekretariat
+01.09,Kantin,Sekretariat
+01.10,Masjid Baitul Atiq,Sekretariat
+01.11,R.Keuangan dan Perencanaan,Sekretariat
+01.12,Gudang Dokumen,Sekretariat
+01.13,Gudang Belakang Kantin,Sekretariat
+01.14,EX. UPTD Tulangan,Sekretariat
+01.15,EX. UPTD Taman,Sekretariat
+01.18,Gedung Genset BPPD,Sekretariat
+01.20,Gedung Loby Aset BPKAD,Sekretariat
+01.24,Pelayanan MPP Sidoarjo,Sekretariat
+01.25,Ruang Rapat BPPD,Sekretariat
+01.27,Kendaraan Dinas Operasional R4,Sekretariat
+01.28,Pelayanan MPP Sukodono,Sekretariat
+01.30,Ruang Command Center,Sekretariat
+01.31,Koridor Lt. 1,Sekretariat
+01.32,Koridor Lt. 2,Sekretariat
+01.33,Luar Ruangan,Sekretariat
+01.34,Ruang Gudang Arsip Keuangan,Sekretariat
+05.01,Kabid PD I / PDL,Bidang PD I / PDL
+05.05,Ruang Bidang PD I Barat,Bidang PD I / PDL
+05.06,Ruang Bidang PD I Timur,Bidang PD I / PDL
+05.07,Ruang Gudang Arsip PD I,Bidang PD I / PDL
+05.08,Wajib Pajak/Luar BPPD,Bidang PD I / PDL
+06.01,Kabid PD II /PBB-P2,Bidang PD II / PBB-P2
+06.07,Ruang Bidang PD II Barat,Bidang PD II / PBB-P2
+06.08,Ruang Bidang PD II Timur,Bidang PD II / PBB-P2
+07.01,Kabid PD III /BPHTB,Bidang PD III / BPHTB
+07.05,Ruang Server,Bidang PD III / BPHTB
+07.06,Ruang Bidang PD III Barat,Bidang PD III / BPHTB
+07.07,Ruang Bidang PD III Timur,Bidang PD III / BPHTB
+08.10,Kecamatan Sedati (Opsen),Kecamatan
+08.15,Kecamatan Tarik (Opsen),Kecamatan
+08.16,Kecamatan Tulangan (Opsen),Kecamatan
+08.19,UPT Dispenda Provinsi,Bappenda Prov. Jatim
